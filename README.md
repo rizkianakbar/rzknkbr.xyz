@@ -1,6 +1,6 @@
 # rzknkbr.xyz
 
-My personal website, built as a game. Press start, earn XP, unlock achievements, crack open loot chests and beat the final boss. Under the hood it's a résumé: experience, projects and contact details, all readable by search engines and screen readers.
+My personal website, built as a game. Press start, earn XP, unlock achievements, crack open loot chests and beat the final boss. It's also my résumé, so my experience, projects and contact details are all there, and search engines and screen readers can read them.
 
 **Live:** [rzknkbr.xyz](https://rzknkbr.xyz)
 
@@ -19,7 +19,7 @@ My personal website, built as a game. Press start, earn XP, unlock achievements,
 | **Final boss** | The contact section as a boss fight: every way to reach me is an attack. |
 
 Across the whole site:
-- XP, 7 ranks and 15 achievements, with a quest board of clues
+- XP, 7 ranks and 16 achievements, with a quest board of clues
 - Synthesized sound effects and an interactive dot-field background
 - A game-style hotbar dock (keys 1–6) and smooth scrolling
 - A Konami-code easter egg
@@ -44,8 +44,8 @@ bun dev          # http://localhost:3000
 | --- | --- |
 | `bun dev` | Development server |
 | `bun run build` / `bun start` | Production build / serve it |
-| `bun run lint` | Biome plus the Tailwind class check (see below) |
-| `bun run lint:fix` | Auto-fix both |
+| `bun run lint` | Biome |
+| `bun run lint:fix` | Biome, with auto-fix |
 | `bun run typecheck` | TypeScript, no emit |
 | `bun run test` | Unit tests |
 | `bun run commit` | Conventional commit via Commitizen |
@@ -54,23 +54,23 @@ Husky runs lint-staged on commit and enforces [Conventional Commits](https://www
 
 ## Editing content
 
-Almost everything you read on the site lives in **`lib/resume.tsx`**: bio, work, education, projects, side quests, skills, trophies and links. Edit it there; the components only render it.
+Almost everything you read on the site lives in **`lib/resume.tsx`**: bio, work, education, projects, side quests, skills, trophies and links. Edit it there, since the components only render it.
 
 | To change… | Edit |
 | --- | --- |
 | Achievements, clues, XP rewards, rank thresholds | `features/game/game.constants.ts` |
-| Pixel-art sprites (trophies, chests, boss) | the `*.constants.ts` file of that feature; each sprite is 16 strings of 16 characters |
+| Pixel-art sprites (trophies, chests, boss) | the `*.constants.ts` file of that feature (each sprite is 16 strings of 16 characters) |
 | Boss-fight moves and dialogue | `features/contact/contact-battle.tsx` and `contact.constants.ts` |
 | Resume PDF | `public/Rizkian_Akbar_Resume.pdf` |
 
-Tests check that the content stays valid. Run `bun run test` after editing; it will catch:
+Run `bun run test` after editing. It will catch:
 - a malformed sprite
 - a rank that can no longer be reached
 - an achievement without a clue
 
 ## Project structure
 
-Code is grouped by feature. File names carry their role as a dot suffix; components use kebab-case.
+Code is grouped by feature. A dot suffix in the file name says what the file is for, and components use kebab-case.
 
 ```
 app/                  Next.js routes, kept thin: layout, page, 404, global error
@@ -83,7 +83,6 @@ features/<name>/
   <name>.test.ts        tests
 components/           shared UI (Reveal, SectionHeader, Tilt, CountUp, PixelArt, icons)
 lib/                  shared data and helpers (resume, pixel-art, utils)
-scripts/              tooling (Tailwind class check)
 public/               images, videos, resume PDF
 ```
 
@@ -98,26 +97,30 @@ The rest map one-to-one to page sections.
 
 ## Engineering notes
 
-**Performance.**
-- **Background canvas:** draws only when something changes, so an idle page costs no frames.
-- **Idle loops** (bobbing, glows, shimmer) are CSS animations on transform and opacity, which run on the compositor without React.
-- **Game state** is split into three contexts (actions, state, feed). Most components only read actions and never re-render from game updates.
-- **GitHub graph:** one shared tooltip instead of one per cell.
-- **Media:** images are served through `next/image` as AVIF/WebP. Project videos load only once their chest is opened, and pause when off-screen.
+### Performance
 
-**SEO.**
-- **Canonical host:** `https://www.rzknkbr.xyz`. The bare domain redirects there.
-- **Generated from the resume data:**
-  - title and description
-  - Open Graph and Twitter tags
-  - the share image (`app/opengraph-image.tsx`)
-  - JSON-LD: `ProfilePage`, `Person`, `WebSite` and the projects
-  - `sitemap.xml`, `robots.txt` (AI crawlers welcome), the manifest and `/llms.txt`
-- **Tests:** `features/seo/seo.test.ts` keeps the title and description within search-result lengths and the structured data valid.
+- The background canvas draws only when something changes, so an idle page costs no frames.
+- Idle loops (bobbing, glows, shimmer) are CSS animations on transform and opacity. They run on the compositor without React.
+- Game state is split into three contexts: actions, state and feed. Most components only read actions, so they never re-render from game updates.
+- The GitHub graph shares one tooltip instead of having one per cell.
+- Images go through `next/image` as AVIF/WebP. Project videos load only once their chest is opened, and pause when off-screen.
 
-**Accessibility and resilience.**
-- **Reduced motion:** visitors with `prefers-reduced-motion` get the site without bounces, loops, smooth scrolling or particles.
-- **Keyboard:** everything works by keyboard. Sound can be muted and starts muted if you choose.
-- **Search engines:** content is server-rendered, so crawlers and link previews see real text.
-- **If JavaScript fails:** the start screen hides itself after 8 seconds instead of blocking the page.
-- **Storage:** progress is saved in `localStorage`, and the site still works if storage is blocked.
+### SEO
+
+The canonical host is `https://www.rzknkbr.xyz`, and the bare domain redirects there. These are all generated from the resume data:
+
+- title and description
+- Open Graph and Twitter tags
+- the share image (`app/opengraph-image.tsx`)
+- JSON-LD: `ProfilePage`, `Person`, `WebSite` and the projects
+- `sitemap.xml`, `robots.txt` (AI crawlers welcome), the manifest and `/llms.txt`
+
+`features/seo/seo.test.ts` keeps the title and description within search-result lengths and the structured data valid.
+
+### Accessibility and resilience
+
+- Visitors with `prefers-reduced-motion` get the site without bounces, loops, smooth scrolling or particles.
+- Everything works by keyboard. You can mute the sound, or choose to start muted.
+- Content is server-rendered, so crawlers and link previews see real text.
+- If JavaScript fails, the start screen hides itself after 8 seconds instead of blocking the page.
+- Progress is saved in `localStorage`, and the site still works if storage is blocked.

@@ -75,7 +75,7 @@ export function Trophies() {
         index="01"
         kicker="Trophy room"
         title="Numbers from the field"
-        subtitle="Real results from real products. Click a trophy to give it a polish."
+        subtitle="These all come from products I've worked on. Click a trophy to give it a polish."
       />
       <div className="mt-10 grid grid-cols-2 lg:grid-cols-6 gap-3 sm:gap-4">
         {resumeData.trophies.map((trophy, i) => (

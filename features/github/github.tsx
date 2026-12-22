@@ -15,8 +15,8 @@ export async function Github() {
         <SectionHeader
           index="03"
           kicker="Daily grind"
-          title="The grind, visualized"
-          subtitle="A year of commits. Hover the squares, then click them for notes."
+          title="My year on GitHub"
+          subtitle="Hover a square to see that day's contributions, or click it to play a note."
         />
 
         <Reveal>

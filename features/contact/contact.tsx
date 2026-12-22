@@ -8,8 +8,8 @@ export function Contact() {
       <SectionHeader
         index="08"
         kicker="Final boss"
-        title="Let's build something together"
-        subtitle="Hiring, collaborating, or just want to say hi? Every move below reaches me. Pick your attack."
+        title="Want to work together?"
+        subtitle="If you're hiring, want to collaborate or just want to say hi, every move below reaches me. Pick your attack."
       />
       <Reveal className="mt-10">
         <ContactBattle />

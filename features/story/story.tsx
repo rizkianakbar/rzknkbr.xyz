@@ -19,7 +19,7 @@ export function Story() {
   return (
     <section id="story" data-section="story" className="scroll-mt-28">
       <div className="mx-auto w-full max-w-3xl px-5 sm:px-6">
-        <SectionHeader index="02" kicker="Origin story" title="Every hero has a first level" />
+        <SectionHeader index="02" kicker="Origin story" title="How I got here" />
         <div className="mt-8 flex flex-col gap-5 text-lg sm:text-xl leading-relaxed text-muted-foreground text-pretty">
           {resumeData.summary.map((p, i) => (
             <Reveal key={p} delay={i * 0.08}>

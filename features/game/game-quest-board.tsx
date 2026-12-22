@@ -189,8 +189,8 @@ function RankLadder(props: RankLadderProps) {
         )}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Big XP comes from achievements. A little comes from simply looking around. The final rank asks for everything,
-        including what&apos;s hidden.
+        Most of the XP comes from achievements, but you get a little just for looking around. You&apos;ll need
+        everything for the final rank, including what&apos;s hidden.
       </p>
     </div>
   );

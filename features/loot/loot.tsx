@@ -11,7 +11,7 @@ export function Loot() {
         index="05"
         kicker="Loot"
         title="Things I shipped"
-        subtitle="Production products used by real people, sealed in chests by rarity. Legendary means award-winning or revenue-making. Crack them open."
+        subtitle="These are production products that real people use, sealed in chests by rarity. The legendary ones won an award or made money. Crack them open."
       />
       <Reveal className="mt-10">
         <LootChests />

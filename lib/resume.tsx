@@ -35,12 +35,12 @@ export const resumeData = {
   title: 'Senior Software Engineer',
   roles: ['Senior Software Engineer', 'Full-stack builder', 'Web3 tinkerer', 'Sole engineer, award-winning app'],
   description:
-    'Software engineer with 6+ years shipping production systems across banking, media, esports and Web3. I take products from idea to deployed, end to end.',
+    "I'm a software engineer with 6+ years of shipping production systems in banking, media, esports and Web3. I take products all the way from idea to deployment.",
   summary: [
-    "Hi, I'm Rizkian Akbar Juniansyah: Kian to friends, rizkianakbar on GitHub and LinkedIn. I'm a software engineer from Bandung who started in frontend and now builds full-stack and Web3 products end to end.",
-    'It started in 2019 with a KEB Hana Bank scholarship. I was picked from nearly 3,000 applicants for an intensive coding bootcamp, and that was the spark.',
-    'Since then I have shipped banking tools, test automation, an esports platform, Web3 products and a national news site. I joined Avocado DAO as a frontend engineer and grew into owning products end to end: backend, smart contracts, design and deployment. I also became the code-review quality gate for the whole product team.',
-    'When the company restructured in 2025, the founder kept two engineers out of about 50 staff. I was one of them.',
+    "Hi, I'm Rizkian Akbar Juniansyah. Friends call me Kian, and I'm rizkianakbar on GitHub and LinkedIn. I'm a software engineer from Bandung. I started in frontend, and now I build full-stack and Web3 products end to end.",
+    "I got my start in 2019, when I was picked from nearly 3,000 applicants for a KEB Hana Bank scholarship to an intensive coding bootcamp. That's what got me hooked.",
+    "Since then I've shipped banking tools, test automation, an esports platform, Web3 products and a national news site. I joined Avocado DAO as a frontend engineer and ended up owning products end to end, including the backend, smart contracts, design and deployment. I also became the person whose code review was the quality gate for the whole product team.",
+    'When the company restructured in 2025, the founder kept two engineers out of about 50 staff, and I was one of them.',
   ],
   avatarUrl: '/me.png',
   cvUrl: '/Rizkian_Akbar_Resume.pdf',
@@ -452,7 +452,7 @@ export const resumeData = {
       repo: 'https://github.com/rizkianakbar/lantun',
       image: '/projects/lantun.jpg',
       description:
-        'One script tag adds read-aloud with sentence and word highlighting, plus 12 reading aids for low vision, dyslexia and ADHD. Lifelike voices run in the browser, no backend.',
+        'Add one script tag and your page can be read aloud, with each sentence and word highlighted. It also has 12 reading aids for low vision, dyslexia and ADHD. The lifelike voices run in the browser, with no backend.',
       technologies: ['TypeScript', 'Web Components', 'Web Workers', 'React'],
     },
     {
@@ -464,7 +464,7 @@ export const resumeData = {
       repo: 'https://github.com/rizkianakbar/whitzard',
       image: '/projects/whitzard.jpg',
       description:
-        'Admin-less Solidity escrow: no voting, no approvals, the rules are the code. 131 tests incl. fuzz and invariant, 99% coverage, Go indexer and keeper.',
+        'A Solidity escrow with no admin, voting or approvals. The contract code sets the rules. It has 131 tests (including fuzz and invariant tests) with 99% coverage, plus an indexer and keeper written in Go.',
       technologies: ['Solidity', 'Go', 'Next.js', 'Viem'],
     },
     {
@@ -476,7 +476,7 @@ export const resumeData = {
       repo: 'https://github.com/rizkianakbar/eClinic',
       image: '/projects/eclinic.jpg',
       description:
-        'Registration, queues, medical records, pharmacy stock by batch and expiry, cashier with QRIS and owner reports. Multi-tenant with row-level security.',
+        "Covers registration, queues, medical records, pharmacy stock by batch and expiry, a cashier with QRIS, and owner reports. It's multi-tenant, with row-level security.",
       technologies: ['Next.js 16', 'Supabase', 'TanStack', 'Playwright'],
     },
     {
@@ -488,7 +488,7 @@ export const resumeData = {
       repo: 'https://github.com/rizkianakbar/noorish',
       image: '/projects/noorish.jpg',
       description:
-        'Word-by-word meanings, tafsir and recitation that follows along word by word, with notes, bookmarks and instant in-browser search.',
+        'Shows word-by-word meanings and tafsir, and follows the recitation word by word. You can also take notes, save bookmarks and search instantly in the browser.',
       technologies: ['TanStack Start', 'Drizzle', 'PostgreSQL', 'Bun'],
     },
   ],

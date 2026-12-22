@@ -24,7 +24,7 @@ export function Quests() {
         index="04"
         kicker="Quest log"
         title="Six quests, six years"
-        subtitle="Every job is a quest. Open one to read the lore. Opening quests earns XP."
+        subtitle="Every job is a quest. Open one to read the lore and earn some XP."
       />
 
       <div className="relative mt-10">

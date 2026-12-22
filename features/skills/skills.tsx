@@ -24,7 +24,7 @@ export function Skills() {
         index="06"
         kicker="Skill tree"
         title="Every node is a note"
-        subtitle="Hit a skill to play it and light it up. Each branch is its own instrument. Can you light the whole tree?"
+        subtitle="Hit a skill to play its note and light it up. Each branch is a different instrument, so try lighting the whole tree."
       />
 
       <div className="mt-12">
