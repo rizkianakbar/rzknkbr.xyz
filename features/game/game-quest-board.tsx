@@ -4,6 +4,7 @@ import { Lock, X } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useEffectEvent, useRef } from 'react';
 import { ACHIEVEMENTS, LEVELS, MAX_LEVEL } from '@/features/game/game.constants';
+import { useModal } from '@/features/game/game.hooks';
 import { levelFor } from '@/features/game/game.lib';
 import { useGameActions, useGameState } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
@@ -20,7 +21,9 @@ export function QuestBoard(props: QuestBoardProps) {
   const { reset } = useGameActions();
   const reduce = useReducedMotion();
   const info = levelFor(xp);
+  const rootRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  useModal(rootRef);
 
   const onEscape = useEffectEvent(() => {
     play('close');
@@ -36,6 +39,7 @@ export function QuestBoard(props: QuestBoardProps) {
 
   return (
     <motion.div
+      ref={rootRef}
       className="fixed inset-0 z-60 grid place-items-center p-4"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}

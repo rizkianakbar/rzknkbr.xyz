@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useEffectEvent, useRef, useState } from 'react';
 import { fx } from '@/features/fx/fx.lib';
+import { useModal } from '@/features/game/game.hooks';
 import { useGameActions, useGameState } from '@/features/game/game-provider';
 import { resumeData } from '@/lib/resume';
 
@@ -17,18 +18,15 @@ export function StartScreen() {
   const [progress, setProgress] = useState(0);
   // Marks hydration: until then a CSS failsafe hides this screen after 8s in case JS never loads.
   const [hydrated, setHydrated] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const done = useRef(false);
   const ready = progress >= 100;
+  useModal(rootRef);
 
   useEffect(() => {
     setHydrated(true);
     document.documentElement.style.overflow = 'hidden';
-    // A real modal: everything behind the start screen is out of the tab order and the accessibility tree.
-    const behind = [...document.body.children].filter(
-      (el): el is HTMLElement => el instanceof HTMLElement && el.id !== 'start-screen' && el.tagName !== 'SCRIPT',
-    );
-    for (const el of behind) el.inert = true;
     const begin = performance.now();
     let raf = 0;
     const tick = (now: number) => {
@@ -40,7 +38,6 @@ export function StartScreen() {
     return () => {
       cancelAnimationFrame(raf);
       document.documentElement.style.overflow = '';
-      for (const el of behind) el.inert = false;
     };
   }, [reduce]);
 
@@ -58,6 +55,8 @@ export function StartScreen() {
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
+    // A focused button handles its own key press; otherwise "start muted" would start with sound.
+    if (e.target instanceof HTMLButtonElement) return;
     e.preventDefault();
     go();
   });
@@ -72,6 +71,7 @@ export function StartScreen() {
 
   return (
     <motion.div
+      ref={rootRef}
       id="start-screen"
       data-hydrated={hydrated ? '' : undefined}
       role="dialog"

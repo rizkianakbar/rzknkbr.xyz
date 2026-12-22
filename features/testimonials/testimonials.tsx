@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Icons } from '@/components/icons/icons';
 import { SectionHeader } from '@/components/section-header';
-import { fx } from '@/features/fx/fx.lib';
+import { clickPoint, fx } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
 import { paginate } from '@/features/testimonials/testimonials.lib';
@@ -101,15 +101,19 @@ export function Testimonials() {
 
   const member = PARTY[who];
   const text = member.pages[page];
-  const shown = reduce ? text.length : typed;
-  const done = shown >= text.length;
+  const done = typed >= text.length;
   const lastPage = page === member.pages.length - 1;
 
   useEffect(() => {
-    if (!inView || reduce || done) return;
+    if (!inView || done) return;
+    // Set here, not derived during render: the server can't know the preference, so the markup would differ.
+    if (reduce) {
+      setTyped(text.length);
+      return;
+    }
     const id = window.setInterval(() => setTyped((n) => n + 1), TYPE_MS);
     return () => window.clearInterval(id);
-  }, [inView, reduce, done]);
+  }, [inView, reduce, done, text]);
 
   // Reading someone's last page clears their "!" and earns XP; the whole party unlocks an achievement.
   useEffect(() => {
@@ -130,7 +134,8 @@ export function Testimonials() {
 
   const pick = (i: number, e: React.MouseEvent) => {
     play('open');
-    fx.burst(e.clientX, e.clientY, { count: 14, spread: 5, colors: [...PARTY[i].tone.burst] });
+    const at = clickPoint(e);
+    fx.burst(at.x, at.y, { count: 14, spread: 5, colors: [...PARTY[i].tone.burst] });
     select(i);
   };
 
@@ -298,14 +303,14 @@ export function Testimonials() {
                     <div className={cn(STACK, 'flex flex-col')}>
                       {/* The whole page is laid out from the start (untyped part invisible), so typed words never reflow. */}
                       <p aria-hidden>
-                        {text.slice(0, shown)}
+                        {text.slice(0, typed)}
                         {!done && (
                           // Plain inline anchor + absolute bar: takes no width and adds no line-break point mid-word.
                           <span className="relative">
                             <span className={cn('absolute left-0.5 top-[0.1em] h-[1em] w-2', member.tone.bg)} />
                           </span>
                         )}
-                        <span className="invisible">{text.slice(shown)}</span>
+                        <span className="invisible">{text.slice(typed)}</span>
                       </p>
                     </div>
                   </div>

@@ -26,6 +26,13 @@ export const fx: FxRenderer = {
   rainbow: (ms) => renderer?.rainbow(ms),
 };
 
+/** Where a click's effects start: the pointer, or the element's centre for keyboard clicks (which report 0,0). */
+export function clickPoint(e: React.MouseEvent): { x: number; y: number } {
+  if (e.detail > 0) return { x: e.clientX, y: e.clientY };
+  const rect = e.currentTarget.getBoundingClientRect();
+  return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+}
+
 export function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

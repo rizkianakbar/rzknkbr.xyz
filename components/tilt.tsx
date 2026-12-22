@@ -34,16 +34,17 @@ export function Tilt(props: TiltProps) {
   const spot = useMotionTemplate`radial-gradient(260px circle at ${lightX} ${lightY}, ${glow}, transparent 70%)`;
   const wash = useMotionTemplate`radial-gradient(420px circle at ${lightX} ${lightY}, color-mix(in oklab, ${glow} 12%, transparent), transparent 70%)`;
 
-  if (reduce) return <div className={className}>{children}</div>;
+  // Reduced motion switches off the reaction, not the markup, which must match what the server rendered.
+  const reacts = (e: React.PointerEvent) => e.pointerType === 'mouse' && !reduce;
 
   return (
     <div
       ref={ref}
       className={className}
-      onPointerEnter={(e) => e.pointerType === 'mouse' && light.set(1)}
+      onPointerEnter={(e) => reacts(e) && light.set(1)}
       onPointerMove={(e) => {
         const rect = ref.current?.getBoundingClientRect();
-        if (e.pointerType !== 'mouse' || !rect) return;
+        if (!reacts(e) || !rect) return;
         px.set((e.clientX - rect.left) / rect.width);
         py.set((e.clientY - rect.top) / rect.height);
       }}

@@ -47,7 +47,12 @@ export function Game() {
     fx.ripple(at.x, at.y, interactive ? 1 : 0.7);
     fx.burst(at.x, at.y, { count: interactive ? 12 : 7, spread: interactive ? 5 : 3.5 });
     track({ kind: 'click' }, at);
-    if (e.target.closest('[data-cv]')) award('cv', at);
+  });
+
+  // On click rather than press, so keyboard and hotkey activations count too (their detail is 0, with no position).
+  const onActivate = useEffectEvent((e: MouseEvent) => {
+    if (!started || !(e.target instanceof Element) || !e.target.closest('[data-cv]')) return;
+    award('cv', e.detail > 0 ? { x: e.clientX, y: e.clientY } : undefined);
   });
 
   const onHoverEnter = useEffectEvent((el: HTMLElement) => {
@@ -63,7 +68,10 @@ export function Game() {
       if (e.pointerType === 'mouse') onPress(e);
     };
     // detail 0 is a keyboard click, which never made a ripple.
-    const click = (e: MouseEvent) => lastPointer !== 'mouse' && e.detail > 0 && onPress(e);
+    const click = (e: MouseEvent) => {
+      if (lastPointer !== 'mouse' && e.detail > 0) onPress(e);
+      onActivate(e);
+    };
     const over = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || !(e.target instanceof Element)) return;
       const el = e.target.closest<HTMLElement>(INTERACTIVE);
@@ -83,7 +91,8 @@ export function Game() {
     };
   }, []);
 
-  // XP for exploring each section, once it's a quarter visible.
+  // XP for exploring each section, once it reaches the middle half of the screen. Not a share of the
+  // section: on phones the tallest ones never fit a quarter of themselves on screen.
   const onSectionSeen = useEffectEvent((key: string) => track({ kind: 'section', key }));
 
   useEffect(() => {
@@ -97,7 +106,7 @@ export function Game() {
           observer.unobserve(entry.target);
         }
       },
-      { threshold: 0.25 },
+      { rootMargin: '-25% 0px' },
     );
     for (const el of document.querySelectorAll('[data-section]')) observer.observe(el);
     return () => observer.disconnect();

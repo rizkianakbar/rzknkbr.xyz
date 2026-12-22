@@ -262,6 +262,7 @@ export function FxCanvas() {
         schedule();
       },
       rainbow: (ms) => {
+        if (reduced) return;
         rainbowUntil = performance.now() + ms;
         schedule();
       },

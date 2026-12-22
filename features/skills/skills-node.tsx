@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 import { type ComponentType, memo, useState } from 'react';
-import { fx } from '@/features/fx/fx.lib';
+import { clickPoint, fx } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import type { Branch } from '@/features/skills/skills.constants';
 import { playNote } from '@/features/sound/sound.lib';
@@ -26,12 +26,12 @@ export const SkillsNode = memo(function SkillsNode(props: SkillsNodeProps) {
   const reduce = useReducedMotion();
   const [hits, setHits] = useState(0);
 
-  const strike = (at?: { x: number; y: number }) => {
+  const strike = (at: { x: number; y: number }) => {
     playNote(note, branch.wave);
     setHits((h) => h + 1);
     onLight(name);
     track({ kind: 'note' }, at);
-    if (at) fx.burst(at.x, at.y, { count: 8, spread: 4 });
+    fx.burst(at.x, at.y, { count: 8, spread: 4 });
   };
 
   return (
@@ -39,8 +39,8 @@ export const SkillsNode = memo(function SkillsNode(props: SkillsNodeProps) {
       type="button"
       data-sfx="none"
       aria-pressed={lit}
-      // Click, not pointerdown: on phones a scroll starting here would light the node. detail 0 is the keyboard.
-      onClick={(e) => strike(e.detail > 0 ? { x: e.clientX, y: e.clientY } : undefined)}
+      // Click, not pointerdown: on phones a scroll starting here would light the node.
+      onClick={(e) => strike(clickPoint(e))}
       initial={reduce ? false : { opacity: 0, x: -8 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-40px' }}

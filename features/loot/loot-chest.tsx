@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { memo, useEffect, useRef, useState } from 'react';
 import { PixelArt } from '@/components/pixel-art';
-import { fx } from '@/features/fx/fx.lib';
+import { clickPoint, fx } from '@/features/fx/fx.lib';
 import { RARITY, TONE } from '@/features/loot/loot.constants';
 import { chestSprites } from '@/features/loot/loot.lib';
 import { LootItemCard } from '@/features/loot/loot-item-card';
@@ -91,7 +91,7 @@ export const LootChest = memo(function LootChest(props: LootChestProps) {
             data-chest
             data-sfx="none"
             disabled={requested}
-            onClick={(e) => onOpen(index, { x: e.clientX, y: e.clientY })}
+            onClick={(e) => onOpen(index, clickPoint(e))}
             aria-label={`Open ${project.rarity} chest: ${project.title}`}
             exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.06, transition: { duration: 0.25 } }}
             className={cn(

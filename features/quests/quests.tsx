@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useState } from 'react';
 import { Reveal } from '@/components/reveal';
 import { SectionHeader } from '@/components/section-header';
+import { clickPoint } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
 import { resumeData } from '@/lib/resume';
@@ -66,7 +67,7 @@ function QuestEntry(props: QuestEntryProps) {
 
   const toggle = (e: React.MouseEvent) => {
     play(open ? 'close' : 'open');
-    if (!open) track({ kind: 'quest', key: work.company, total: TOTAL }, { x: e.clientX, y: e.clientY });
+    if (!open) track({ kind: 'quest', key: work.company, total: TOTAL }, clickPoint(e));
     onToggle();
   };
 

@@ -123,7 +123,7 @@ export function GithubGraph(props: GithubGraphProps) {
           target="_blank"
           rel="noopener noreferrer"
           className="hover:text-foreground transition-colors">
-          {data.total.lastYear.toLocaleString()} contributions in the last year
+          {data.total.lastYear.toLocaleString('en-US')} contributions in the last year
         </a>
 
         <div className="flex items-center gap-2 shrink-0">

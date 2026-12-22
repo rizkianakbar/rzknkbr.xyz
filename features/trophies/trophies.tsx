@@ -6,7 +6,7 @@ import { PixelArt } from '@/components/pixel-art';
 import { Reveal } from '@/components/reveal';
 import { SectionHeader } from '@/components/section-header';
 import { Tilt } from '@/components/tilt';
-import { fx } from '@/features/fx/fx.lib';
+import { clickPoint, fx } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
 import { type Tone, TRAFFIC, TROPHY_ART } from '@/features/trophies/trophies.constants';
@@ -108,9 +108,10 @@ function TrophyTile(props: TrophyTileProps) {
   const reduce = useReducedMotion();
 
   const polish = (e: React.MouseEvent) => {
+    const at = clickPoint(e);
     play('coin');
-    fx.burst(e.clientX, e.clientY, { count: 18, spread: 6, colors: tone.burst });
-    track({ kind: 'trophy', key: trophy.id, total: resumeData.trophies.length }, { x: e.clientX, y: e.clientY });
+    fx.burst(at.x, at.y, { count: 18, spread: 6, colors: tone.burst });
+    track({ kind: 'trophy', key: trophy.id, total: resumeData.trophies.length }, at);
     if (!reduce) void animate(scope.current, { rotate: [0, -14, 12, -6, 0], scale: [1, 1.25, 1] }, { duration: 0.6 });
   };
 

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import { useState } from 'react';
 import { Tilt } from '@/components/tilt';
+import { clickPoint } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
 import { resumeData } from '@/lib/resume';
@@ -25,7 +26,7 @@ export function HeroPlayerCard(props: HeroPlayerCardProps) {
   const flip = (e: React.MouseEvent) => {
     play('flip');
     setFlipped((f) => !f);
-    award('card-flip', { x: e.clientX, y: e.clientY });
+    award('card-flip', clickPoint(e));
   };
 
   return (

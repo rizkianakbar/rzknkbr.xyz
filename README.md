@@ -99,7 +99,7 @@ The rest map one-to-one to page sections.
 
 ### Performance
 
-- The background canvas draws only when something changes, so an idle page costs no frames.
+- The background canvas draws only when something changes, so it costs no frames while idle.
 - Idle loops (bobbing, glows, shimmer) are CSS animations on transform and opacity. They run on the compositor without React.
 - Game state is split into three contexts: actions, state and feed. Most components only read actions, so they never re-render from game updates.
 - The GitHub graph shares one tooltip instead of having one per cell.

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PixelArt } from '@/components/pixel-art';
 import { BOSS_HP, BOSS_SPRITE } from '@/features/contact/contact.constants';
 import { applyMove, type BattleMove, INITIAL_BATTLE } from '@/features/contact/contact.lib';
-import { fx } from '@/features/fx/fx.lib';
+import { clickPoint, fx } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { play } from '@/features/sound/sound.lib';
 import { resumeData } from '@/lib/resume';
@@ -287,7 +287,7 @@ export function ContactBattle() {
                   type="button"
                   data-sfx="none"
                   className={className}
-                  onClick={(e) => copyEmail(move, { x: e.clientX, y: e.clientY })}>
+                  onClick={(e) => copyEmail(move, clickPoint(e))}>
                   {body}
                 </button>
               ) : (

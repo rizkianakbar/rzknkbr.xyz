@@ -3,6 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { Icons } from '@/components/icons/icons';
+import { clickPoint } from '@/features/fx/fx.lib';
 import { useGameActions } from '@/features/game/game-provider';
 import { LootTechTags } from '@/features/loot/loot-tech-tags';
 import type { resumeData } from '@/lib/resume';
@@ -26,7 +27,7 @@ export function LootQuestPoster(props: LootQuestPosterProps) {
   const { award } = useGameActions();
   const tilt = index % 2 ? 1.4 : -1.2;
   const status = STATUS[quest.status];
-  const onOpen = (e: React.MouseEvent) => award('loot', { x: e.clientX, y: e.clientY });
+  const onOpen = (e: React.MouseEvent) => award('loot', clickPoint(e));
 
   return (
     // The wrapper owns the hover and never moves, so the poster can straighten up and rise without
