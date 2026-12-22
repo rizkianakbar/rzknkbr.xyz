@@ -32,12 +32,10 @@ const UNLOCK_EVENTS = ['touchend', 'click', 'keydown'] as const;
 /** Elements that count as "interactive" for sounds. `data-sfx` picks the sound; `data-sfx="none"` plays its own. */
 const INTERACTIVE = 'a, button, [role="button"], summary, [data-sfx]';
 
-/** Everything game-wide: canvas effects, HUD, toasts, the start screen, and the global input listeners. */
 export function Game() {
   const { started } = useGameState();
   const { track, award, notify } = useGameActions();
 
-  // Every click makes a noise and a ripple.
   const onPress = useEffectEvent((e: MouseEvent) => {
     unlockAudio();
     if (!started || e.button !== 0 || !(e.target instanceof Element)) return;
@@ -112,7 +110,6 @@ export function Game() {
     return () => observer.disconnect();
   }, [started]);
 
-  // ↑ ↑ ↓ ↓ ← → ← → B A
   const onCheatCode = useEffectEvent(() => {
     unlockAudio();
     play('secret');

@@ -5,7 +5,6 @@ type PixelArtProps = {
   className?: string;
 };
 
-/** Crisp, scalable pixel art: an SVG grid that stays sharp at any size. */
 export function PixelArt(props: PixelArtProps) {
   const { sprite, className } = props;
 

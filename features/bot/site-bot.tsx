@@ -30,7 +30,6 @@ const MECH = pad([
   '..kkkk..kkkk',
 ]);
 
-/** Scorch mark left on whatever a stray shot hits. */
 const CRACK = pad([
   '',
   '.......k',
@@ -61,7 +60,7 @@ const HUD_TOP = 76; // keep clear of the HUD bar
 const WALK = 140; // px/s
 const RUN = 300;
 const CURSOR_MS = 4000; // the cursor counts as "here" this long after it last moved
-const STANDOFF = 190; // fighting distance from the cursor
+const STANDOFF = 190;
 const SHOT_SPEED = 760;
 const TRUCE_MS = 8000;
 const MAX_DECALS = 20;
@@ -86,7 +85,6 @@ function scan(): Platform[] {
   return out;
 }
 
-/** A little mech that lives on the page: stands on cards, jumps between them, fights the cursor, patrols when you're away. */
 export function SiteBot() {
   const [enabled, setEnabled] = useState(false);
   const [line, setLine] = useState<{ id: number; text: string } | null>(null);
@@ -164,10 +162,8 @@ export function SiteBot() {
       jump: { x0: 0, y0: 0, vx: 0, vy: 0, t: 0, T: 0, to: null as Element | null, tx: 0 },
       landed: 0,
       blinkAt: 0,
-      // patrol
       pauseUntil: 0,
       turns: 0,
-      // combat
       truceUntil: 0,
       volley: 0,
       nextShot: 0,
@@ -205,7 +201,6 @@ export function SiteBot() {
       return true;
     };
 
-    // Walk to the edge facing another card (or under/over the landing spot), then jump across.
     const travel = (p: Platform, to: Platform, x: number, dt: number) => {
       const landX = clampX(to, x, half);
       const edge =
@@ -224,13 +219,11 @@ export function SiteBot() {
       if (p) jumpTo(p, s.x);
     };
 
-    // After a scroll, new cards came into view: stop pausing and look around.
     const onScroll = () => {
       s.pauseUntil = Math.min(s.pauseUntil, performance.now() + 450);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    // ── Combat ────────────────────────────────────────────────────────────
     const decal = (x: number, y: number, node: HTMLElement, ms: number) => {
       const layer = decalsRef.current;
       if (!layer) return;
@@ -273,7 +266,6 @@ export function SiteBot() {
       const tx = cursor.x + window.scrollX;
       const ty = cursor.y + window.scrollY;
       const dist = Math.hypot(tx - gx, ty - gy);
-      // Most shots are aimed true; the rest stray and land somewhere on the page.
       const spread = Math.random() < 0.6 ? 0.03 : 0.28;
       const angle = Math.atan2(ty - gy, tx - gx) + (Math.random() * 2 - 1) * spread;
       const node = document.createElement('span');
@@ -342,7 +334,6 @@ export function SiteBot() {
       }
     };
 
-    // ── Main loop ─────────────────────────────────────────────────────────
     let last = performance.now();
     let scannedAt = last;
     let raf = 0;
@@ -389,7 +380,7 @@ export function SiteBot() {
       } else {
         const p = resolve(s.on);
         if (!p || s.x < p.left - 4 || s.x > p.right + 4) {
-          s.mode = 'fall'; // the card moved or vanished under us
+          s.mode = 'fall';
         } else {
           s.y = p.top;
           const inView = s.y - size > viewTop - 8 && s.y <= fl.top + 1;
@@ -397,7 +388,6 @@ export function SiteBot() {
             jumpTo(pickLanding(visible, fl, s.x, window.scrollY + window.innerHeight * 0.55, half), s.x);
           } else if (now - s.landed > 250) {
             if (fighting) {
-              // Fight: get onto the cursor's card, keep a stand-off distance, then fire volleys.
               const cx = cursor.x + window.scrollX;
               const cy = cursor.y + window.scrollY;
               const under = platformUnder(visible, fl, cx, cy);
@@ -420,10 +410,8 @@ export function SiteBot() {
                 }
               }
             } else if (p.el === null && visible.length && now > s.pauseUntil) {
-              // On the screen floor with cards around: climb back up.
               jumpTo(pickLanding(visible, fl, s.x, window.scrollY + window.innerHeight * 0.55, half), s.x);
             } else if (now > s.pauseUntil) {
-              // Patrol: edge to edge, look around at each end, hop to a nearby card every few turns.
               walking = walkTo(s.dir > 0 ? p.right - half : p.left + half, dt, WALK * 0.8);
               if (!walking) {
                 s.turns++;
@@ -443,7 +431,7 @@ export function SiteBot() {
         }
       }
 
-      // ── Draw ── (only write what changed: the body has a glow filter, so each change repaints it)
+      // Only write what changed: the body has a glow filter, so each change repaints it.
       const root = rootRef.current;
       const body = bodyRef.current;
       const eyes = eyesRef.current;
@@ -459,7 +447,6 @@ export function SiteBot() {
       if (jetRef.current) jetRef.current.style.opacity = airborne ? String(0.7 + Math.random() * 0.3) : '0';
       if (flashRef.current) setIfChanged(flashRef.current, 'opacity', now - s.recoilAt < 70 ? '1' : '0');
 
-      // Eyes look up when the cursor is above, and blink now and then.
       if (now > s.blinkAt + 140) s.blinkAt = now + 2500 + Math.random() * 2500;
       const blink = now > s.blinkAt;
       const ly = present && cursor.y + window.scrollY < s.y - size ? -1 : 0;
@@ -490,7 +477,6 @@ export function SiteBot() {
     <>
       {/* Damage left on the page, in page coordinates (the body is the positioned ancestor). */}
       <div ref={decalsRef} className="pointer-events-none absolute left-0 top-0 z-20" />
-      {/* Scorch art, cloned for each impact */}
       <div ref={crackRef} hidden>
         <PixelArt sprite={CRACK} className="size-full" />
       </div>
@@ -513,7 +499,6 @@ export function SiteBot() {
               </motion.span>
             )}
           </AnimatePresence>
-          {/* Ground shadow */}
           <span className="absolute -bottom-1 left-1/2 h-1.5 w-3/4 -translate-x-1/2 rounded-full bg-black/40 blur-[2px]" />
           <button
             type="button"
@@ -525,7 +510,6 @@ export function SiteBot() {
             <div
               ref={bodyRef}
               className="relative size-12 sm:size-16 origin-bottom drop-shadow-[0_0_6px_color-mix(in_oklab,var(--game-amber)_60%,transparent)]">
-              {/* Jet flames, lit while airborne */}
               <span
                 ref={jetRef}
                 className="absolute top-full left-[22%] h-3 w-[56%] bg-linear-to-b from-game-amber via-game-pink to-transparent opacity-0 [clip-path:polygon(0_0,100%_0,75%_100%,50%_40%,25%_100%)]"
@@ -541,7 +525,6 @@ export function SiteBot() {
                   <rect x={7} y={4} width={1} height={2} fill="var(--game-cyan)" />
                 </g>
               </svg>
-              {/* Muzzle flash at the blaster */}
               <span
                 ref={flashRef}
                 className="absolute top-[44%] -right-2 size-3 rounded-full bg-white opacity-0 shadow-[0_0_10px_4px_var(--game-pink)]"

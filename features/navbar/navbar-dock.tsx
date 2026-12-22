@@ -19,7 +19,6 @@ type NavbarDockProps = {
   children: ReactNode;
 };
 
-/** macOS-style dock: icons grow as the mouse gets closer. */
 export function NavbarDock(props: NavbarDockProps) {
   const { className, children } = props;
   const mouseX = useMotionValue(AWAY);

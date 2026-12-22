@@ -5,7 +5,6 @@ import { useEffect, useRef } from 'react';
 
 type CountUpProps = {
   value: number;
-  /** Render without thousands separators, e.g. for years. */
   plain?: boolean;
 };
 

@@ -5,7 +5,6 @@ import { resumeData } from '@/lib/resume';
 
 const SOCIALS = Object.values(resumeData.contact.social).filter((social) => social.navbar);
 
-/** Game-style hotbar: numbered inventory slots, also reachable with the 1–9 keys. */
 export function Navbar() {
   return (
     <nav aria-label="Quick links" className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
@@ -55,7 +54,6 @@ type NavbarItemProps = {
   icon: ComponentType<{ className?: string }>;
   newTab?: boolean;
   sfx?: string;
-  /** Marks the resume link, which unlocks an achievement. */
   cv?: boolean;
 };
 

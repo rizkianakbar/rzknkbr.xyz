@@ -11,7 +11,6 @@ type BattleState = {
 
 export const INITIAL_BATTLE: BattleState = { hp: BOSS_HP, used: [], line: BATTLE_LINES.intro };
 
-/** Applies one move. Returns the next state and how much damage actually landed (0 if none). */
 export function applyMove(state: BattleState, move: BattleMove): { state: BattleState; dealt: number } {
   if (state.hp <= 0) return { state, dealt: 0 };
   if (state.used.includes(move.id)) return { state: { ...state, line: BATTLE_LINES.repeat }, dealt: 0 };

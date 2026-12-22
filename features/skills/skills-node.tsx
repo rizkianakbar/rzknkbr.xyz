@@ -19,7 +19,6 @@ type SkillsNodeProps = {
   onLight: (name: string) => void;
 };
 
-/** One skill on the tree: a xylophone key that stays lit once played. */
 export const SkillsNode = memo(function SkillsNode(props: SkillsNodeProps) {
   const { name, icon: Icon, note, branch, lit, enterDelay, onLight } = props;
   const { track } = useGameActions();

@@ -7,10 +7,8 @@ import { resumeData } from '@/lib/resume';
 import { cn } from '@/lib/utils';
 
 const TOTAL = resumeData.projects.length;
-/** Gap between chests when opening them all, so they pop as a cascade. */
 const CASCADE_MS = 280;
 
-/** One chest per shipped project. Open them one by one, or all at once. */
 export function LootChests() {
   const { award } = useGameActions();
   const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());

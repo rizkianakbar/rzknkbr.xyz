@@ -23,9 +23,7 @@ export function Toasts() {
   );
 }
 
-/** Dismiss when dragged this far right… */
 const SWIPE_DISTANCE = 80;
-/** …or flicked this fast (px/s), even over a short distance. */
 const SWIPE_VELOCITY = 500;
 
 const KIND_STYLE: Record<Toast['kind'], { border: string; text: string; label: string }> = {
@@ -39,10 +37,6 @@ type ToastCardProps = {
   onDismiss: () => void;
 };
 
-/**
- * Slides in from the right, so it also leaves to the right: tap it, or swipe it away.
- * While held it tracks the pointer 1:1 to the right and rubber-bands to the left.
- */
 function ToastCard(props: ToastCardProps) {
   const { toast, onDismiss } = props;
   const reduce = useReducedMotion();

@@ -130,7 +130,6 @@ export function serializeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-/** Plain-text summary for /llms.txt: what AI assistants should know, in Markdown. */
 export function llmsTxt(): string {
   const lines = [
     `# ${resumeData.name}`,

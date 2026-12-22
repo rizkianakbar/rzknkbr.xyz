@@ -62,7 +62,6 @@ const tiny = ({ src }: { src: string }) => `/_next/image?url=${encodeURIComponen
 
 type PortraitProps = { src: string; sharp: boolean };
 
-/** Photo drawn as pixel art until `sharp`, then crossfades to the real thing. */
 function Portrait(props: PortraitProps) {
   const { src, sharp } = props;
   return (
@@ -115,7 +114,6 @@ export function Testimonials() {
     return () => window.clearInterval(id);
   }, [inView, reduce, done, text]);
 
-  // Reading someone's last page clears their "!" and earns XP; the whole party unlocks an achievement.
   useEffect(() => {
     if (!inView || !done || !lastPage || talked.has(who)) return;
     setTalked(new Set(talked).add(who));
@@ -139,7 +137,6 @@ export function Testimonials() {
     select(i);
   };
 
-  // First press finishes the typing, the next turns the page, the last page hands over to the next member.
   const advance = () => {
     play('tap');
     if (!done) setTyped(text.length);
@@ -170,7 +167,6 @@ export function Testimonials() {
             </span>
           </p>
 
-          {/* Roster: a row of avatars on phones, a party menu beside the dialogue from md up */}
           <div className="grid grid-cols-4 gap-2.5 md:grid-cols-1 md:gap-3">
             {PARTY.map((m, i) => {
               const active = i === who;
@@ -213,7 +209,6 @@ export function Testimonials() {
                       <Portrait src={m.photo} sharp={active} />
                     </motion.span>
                   </span>
-                  {/* NPC marker: "!" until you've heard them out, then a check */}
                   <motion.span
                     key={fresh ? 'fresh' : 'talked'}
                     aria-hidden
@@ -240,7 +235,6 @@ export function Testimonials() {
           </div>
         </div>
 
-        {/* Dialogue box */}
         {/* Stretched to the party column's height; md:pt-7 lines it up with the cards under the "Party" label. */}
         <div className="flex flex-col md:pt-7">
           <div ref={boxRef} className="relative flex flex-1 flex-col">
@@ -260,7 +254,6 @@ export function Testimonials() {
                 member.tone.shadow,
               )}>
               <div className="relative isolate flex flex-1 gap-6 overflow-hidden rounded-[1.1rem] border border-border p-5 pt-8 sm:px-6 sm:pb-5">
-                {/* Same neon floor as the contact battle arena: violet glow, pink grid fading in from the bottom. */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklab,var(--game-violet)_22%,transparent),transparent_65%)]">

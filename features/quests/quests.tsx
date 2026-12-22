@@ -173,7 +173,6 @@ type CompanyLogoProps = {
   alt: string;
 };
 
-/** Falls back to initials when there's no logo or it fails to load. */
 function CompanyLogo(props: CompanyLogoProps) {
   const { src, alt } = props;
   const [error, setError] = useState(false);

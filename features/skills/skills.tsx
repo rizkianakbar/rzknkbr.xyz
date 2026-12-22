@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 
 const TOTAL = resumeData.skillGroups.reduce((sum, g) => sum + g.skills.length, 0);
 
-/** A real skill tree: a core node feeding four branches whose nodes light up as you play them. */
 export function Skills() {
   const [lit, setLit] = useState<ReadonlySet<string>>(new Set());
   const reduce = useReducedMotion();
@@ -38,7 +37,6 @@ export function Skills() {
           </div>
         </div>
 
-        {/* Root connector: down from the core, across, and into each branch (4-column layout only). */}
         <div aria-hidden className="relative hidden lg:block h-10">
           <span className="absolute left-1/2 top-0 h-5 w-0.5 -translate-x-1/2 bg-border" />
           <motion.span
@@ -85,7 +83,6 @@ function SkillsBranch(props: SkillsBranchProps) {
   const reduce = useReducedMotion();
   const litCount = skills.filter((s) => lit.has(s.name)).length;
   const mastered = litCount === skills.length;
-  // The spine charges first, then nodes pop in along it.
   const charge = 0.15 + index * 0.12;
 
   return (

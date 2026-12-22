@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 
 type Project = (typeof resumeData.projects)[number];
 
-/** When the stat lines start ticking in after the flip, and the gap between them. */
 const STATS_DELAY_MS = 380;
 const STAT_GAP_MS = 120;
 
@@ -20,17 +19,12 @@ type LootItemCardProps = {
   revealed: boolean;
 };
 
-/**
- * An RPG item tooltip: brand-coloured name, item type, green stat lines, flavour text.
- * On reveal it flips in, a shine sweeps across, and the stats tick in as a rising arpeggio.
- */
 export function LootItemCard(props: LootItemCardProps) {
   const { project, index, revealed } = props;
   const reduce = useReducedMotion();
   const rarity = RARITY[project.rarity];
   const tone = TONE[project.tone];
 
-  // One rising note per stat line, higher for rarer loot.
   useEffect(() => {
     if (!revealed) return;
     const timers = project.stats.map((_, i) =>
@@ -63,7 +57,6 @@ export function LootItemCard(props: LootItemCardProps) {
       )}>
       <Corners className={tone.border} />
 
-      {/* Art */}
       <div
         className={cn('relative m-3 mb-0 aspect-video overflow-hidden rounded-2xl border-2 bg-background', tone.frame)}>
         {/* Nothing loads until the chest is opened: the card is hidden under it until then. */}
@@ -89,7 +82,6 @@ export function LootItemCard(props: LootItemCardProps) {
         )}
       </div>
 
-      {/* Tooltip body */}
       <div className="flex flex-1 flex-col p-5 pt-4">
         <h3
           className={cn(
@@ -131,7 +123,6 @@ export function LootItemCard(props: LootItemCardProps) {
         </div>
       </div>
 
-      {/* One shine sweep across the card as it lands */}
       {revealed && !reduce && (
         <motion.span
           aria-hidden
@@ -149,7 +140,6 @@ type CornersProps = {
   className: string;
 };
 
-/** Pixel L-brackets in the rarity colour, like an item frame in a game UI. */
 function Corners(props: CornersProps) {
   const corner = cn('pointer-events-none absolute z-10 size-4', props.className);
   return (
@@ -167,7 +157,6 @@ type OnScreenVideoProps = {
   poster: string;
 };
 
-/** Plays only while visible; shows the poster frame until the video is ready. */
 function OnScreenVideo(props: OnScreenVideoProps) {
   const { src, poster } = props;
   const ref = useRef<HTMLVideoElement>(null);

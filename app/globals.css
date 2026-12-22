@@ -23,7 +23,6 @@
 }
 
 :root {
-  /* The site is dark-only: these are the only theme tokens. */
   color-scheme: dark;
   --radius: 0.625rem;
   --background: oklch(0.155 0.012 275);
@@ -43,7 +42,6 @@
   --game-violet: #a98bff;
   --game-red: #ff4d5e;
 
-  /* Canvas colours (read once by fx-canvas). */
   --fx-dot: rgba(255, 255, 255, 0.11);
   --fx-accent: #c6ff3d;
   --fx-pink: #ff5fae;
@@ -218,7 +216,6 @@ html[data-started] #start-screen {
   inherits: false;
 }
 
-/* Masks an element down to a 2px ring along its border (used by Tilt's cursor spotlight). */
 .spotlight-ring {
   padding: 2px;
   mask:

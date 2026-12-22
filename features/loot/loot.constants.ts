@@ -23,10 +23,8 @@ export const CHEST: Sprite = [
   '................',
 ];
 
-/** Last row of the lid; everything below is the base. */
 export const CHEST_LID_ROWS = 6;
 
-/** Rarity: how special the drop feels (label, sound, how big the burst is). */
 export const RARITY = {
   legendary: { label: '★ Legendary', sound: 'secret', noteBase: 7, burst: 60, confetti: true },
   epic: { label: '◆ Epic', sound: 'achievement', noteBase: 5, burst: 40, confetti: false },

@@ -11,7 +11,6 @@ type RevealProps = {
   as?: 'div' | 'li';
 };
 
-/** Fades and springs content up the first time it scrolls into view. */
 export function Reveal(props: RevealProps) {
   const { children, className, delay = 0, y = 28, as = 'div' } = props;
   const reduce = useReducedMotion();

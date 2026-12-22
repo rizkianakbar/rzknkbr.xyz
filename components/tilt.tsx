@@ -7,14 +7,10 @@ type TiltProps = {
   children: ReactNode;
   className?: string;
   max?: number;
-  /** Colour of the hover spotlight (any CSS colour, e.g. `var(--game-amber)`). */
   glow?: string;
 };
 
 /**
- * 3D tilt that follows the mouse, with a spotlight that traces the card's border under the cursor.
- * Nothing glows at rest: the light fades in on hover and out on leave.
- *
  * The outer element never moves: it receives the pointer and is what we measure. Measuring the
  * tilted element instead would feed its own rotation back into the next frame and make it jitter.
  */
@@ -57,7 +53,6 @@ export function Tilt(props: TiltProps) {
         className="relative h-full rounded-[inherit] transform-3d"
         style={{ rotateX, rotateY, transformPerspective: 900 }}>
         {children}
-        {/* Faint inner wash, then a bright 2px ring lit only near the cursor (masked to the border). */}
         <motion.div
           aria-hidden
           className="pointer-events-none absolute inset-0 z-20 rounded-[inherit]"

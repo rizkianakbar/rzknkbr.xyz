@@ -15,7 +15,6 @@ const ACCENT = '#c6ff3d';
 
 const DOMAIN = new URL(resumeData.url).host;
 
-/** Reads an image as a data URL, detecting the real type from its bytes (not its file extension). */
 async function imageDataUrl(publicPath: string) {
   const bytes = await readFile(path.join(process.cwd(), 'public', publicPath));
   const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8;
@@ -39,10 +38,6 @@ async function googleFont(family: string, weight: number, text: string) {
   }
 }
 
-/**
- * The link-preview card (LinkedIn, X, WhatsApp, Slack, Google), rendered at build time.
- * Quiet on purpose: one accent, one typeface, lots of room. The site is the loud part.
- */
 export default async function OpengraphImage() {
   const allText = [
     DOMAIN,
@@ -72,13 +67,11 @@ export default async function OpengraphImage() {
         justifyContent: 'space-between',
         padding: '64px 72px',
         background: BG,
-        // A faint accent light from the top right, so the card isn't flat black.
         backgroundImage: 'radial-gradient(circle at 88% 0%, rgba(198,255,61,0.10), transparent 45%)',
         color: INK,
         fontFamily: fonts.length ? 'Geist' : 'sans-serif',
         fontWeight: 400,
       }}>
-      {/* Top: domain and availability */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 22 }}>
         <div style={{ display: 'flex', color: MUTED, letterSpacing: 1 }}>{DOMAIN}</div>
         <div
@@ -96,7 +89,6 @@ export default async function OpengraphImage() {
         </div>
       </div>
 
-      {/* Middle: who, and a face */}
       <div style={{ display: 'flex', flex: 1, alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 84, fontWeight: 700, lineHeight: 1, letterSpacing: -3.5 }}>

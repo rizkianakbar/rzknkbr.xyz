@@ -46,7 +46,6 @@ export const resumeData = {
   cvUrl: '/Rizkian_Akbar_Resume.pdf',
   githubUsername: 'rizkianakbar',
 
-  /** Player-card stats, out of 100. Pure vibes, lovingly calibrated. */
   stats: [
     { label: 'Frontend', value: 96 },
     { label: 'Backend', value: 84 },

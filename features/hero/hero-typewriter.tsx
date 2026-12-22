@@ -11,7 +11,6 @@ const TYPE_MS = 55;
 const DELETE_MS = 28;
 const HOLD_MS = 1900;
 
-/** Types each word, holds it, deletes it, then moves to the next. Screen readers get the first word only. */
 export function HeroTypewriter(props: HeroTypewriterProps) {
   const { words, active } = props;
   const [index, setIndex] = useState(0);

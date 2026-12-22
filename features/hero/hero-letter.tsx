@@ -13,7 +13,6 @@ type HeroLetterProps = {
   outline?: boolean;
 };
 
-/** One letter of the name: drops in, jumps on hover, plays a note and squashes when poked. */
 export function HeroLetter(props: HeroLetterProps) {
   const { char, index, show, outline } = props;
   const [scope, animate] = useAnimate<HTMLSpanElement>();

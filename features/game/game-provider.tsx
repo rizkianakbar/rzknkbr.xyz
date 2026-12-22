@@ -45,7 +45,6 @@ type GameActions = {
   reset: () => void;
 };
 
-/** Progress: changes on XP gains and unlocks. */
 type GameState = {
   xp: number;
   unlocked: AchievementId[];
@@ -66,7 +65,6 @@ const FeedContext = createContext<GameFeed | null>(null);
 const TOAST_MS = 4200;
 const FLOATING_XP_MS = 1100;
 
-/** Where "+XP" floats up when there's no click position: next to the XP bar. */
 function hudPoint(): Point {
   return { x: Math.min(window.innerWidth - 60, 200), y: 48 };
 }
@@ -182,7 +180,6 @@ export function GameProvider(props: GameProviderProps) {
     [gainXp, pushToast],
   );
 
-  /** Grants XP the first time a key is seen, across visits. */
   const rewardOnce = useCallback(
     (key: string, amount: number, at?: Point) => {
       if (seenRef.current.has(key)) return;

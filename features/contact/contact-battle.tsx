@@ -13,7 +13,6 @@ import { cn } from '@/lib/utils';
 
 type Move = BattleMove & {
   label: string;
-  /** Copies the email; everything else is a link. */
   copy?: boolean;
   href?: string;
   cv?: boolean;
@@ -65,10 +64,8 @@ const MOVES: Move[] = [
 
 type Hit = { id: number; amount: number; crit: boolean };
 
-/** How long the defeat animation plays before the victory screen takes over. */
 const VICTORY_DELAY_MS = 900;
 
-/** The contact section as a boss fight: every way to reach me is an attack. */
 export function ContactBattle() {
   const { award, notify } = useGameActions();
   const reduce = useReducedMotion();
@@ -152,9 +149,7 @@ export function ContactBattle() {
 
   return (
     <div className="relative overflow-hidden rounded-4xl border-2 border-game-pink/40 bg-card shadow-[0_0_60px_-24px_var(--game-pink)]">
-      {/* Arena */}
       <div className="crt relative h-72 overflow-hidden bg-[radial-gradient(ellipse_at_50%_100%,color-mix(in_oklab,var(--game-violet)_30%,transparent),transparent_65%)] sm:h-80">
-        {/* Floor grid */}
         <div
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(transparent_95%,color-mix(in_oklab,var(--game-pink)_35%,transparent)_95%),linear-gradient(90deg,transparent_95%,color-mix(in_oklab,var(--game-pink)_35%,transparent)_95%)] bg-size-[28px_28px] opacity-40 mask-[linear-gradient(to_bottom,transparent,black)]"
@@ -165,7 +160,6 @@ export function ContactBattle() {
             <Victory key="victory" onRematch={rematch} />
           ) : (
             <motion.div key="fight" className="absolute inset-0" exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-              {/* Nameplate + HP */}
               <div className="absolute top-4 left-4 right-4 sm:right-auto sm:w-80 rounded-xl border-2 border-border bg-background/80 p-3 backdrop-blur">
                 <div className="flex items-baseline justify-between font-pixel text-[10px] uppercase tracking-widest">
                   <span className="text-game-pink">Final boss</span>
@@ -184,7 +178,6 @@ export function ContactBattle() {
                       animate={{ width: `${hpPercent}%` }}
                       transition={{ type: 'spring', stiffness: 160, damping: 22 }}
                     />
-                    {/* Segment ticks, like a game health bar */}
                     <div
                       aria-hidden
                       className="absolute inset-0 bg-[linear-gradient(90deg,transparent_calc(100%-2px),rgb(0_0_0/0.45)_calc(100%-2px))] bg-size-[10%_100%]"
@@ -196,7 +189,6 @@ export function ContactBattle() {
                 </div>
               </div>
 
-              {/* Boss */}
               <div className="absolute bottom-6 left-1/2 -translate-x-1/2 sm:left-auto sm:right-[14%] sm:translate-x-0">
                 <span
                   aria-hidden
@@ -211,7 +203,6 @@ export function ContactBattle() {
                   </motion.div>
                 </div>
 
-                {/* Damage numbers */}
                 <AnimatePresence>
                   {hits.map((hit) => (
                     <motion.span
@@ -238,7 +229,6 @@ export function ContactBattle() {
         </AnimatePresence>
       </div>
 
-      {/* Dialogue */}
       <div className="border-y-2 border-border bg-background/70 px-5 py-4" aria-live="polite">
         <AnimatePresence mode="wait" initial={false}>
           <motion.p
@@ -256,7 +246,6 @@ export function ContactBattle() {
         </AnimatePresence>
       </div>
 
-      {/* Command menu */}
       <ul className="grid grid-cols-2 gap-2 p-4 sm:grid-cols-3">
         {MOVES.map((move) => {
           const used = battle.used.includes(move.id);

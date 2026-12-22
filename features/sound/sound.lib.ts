@@ -46,7 +46,6 @@ const MAX_VOICES = 24;
  */
 const MASTER_VOLUME = 0.85;
 
-/** Pentatonic scale (C major pentatonic across 3 octaves): anything you play sounds pleasant. */
 const PENTATONIC = [
   261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51, 1567.98,
 ];

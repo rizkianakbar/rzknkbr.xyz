@@ -14,7 +14,6 @@ type QuestBoardProps = {
   onClose: () => void;
 };
 
-/** Rank ladder plus every achievement: clues while locked, the real description once unlocked. */
 export function QuestBoard(props: QuestBoardProps) {
   const { onClose } = props;
   const { unlocked, xp } = useGameState();
@@ -149,7 +148,6 @@ type RankLadderProps = {
   xp: number;
 };
 
-/** Shows reached ranks and the next one; later ranks stay locked so there's something to discover. */
 function RankLadder(props: RankLadderProps) {
   const { xp } = props;
   const info = levelFor(xp);

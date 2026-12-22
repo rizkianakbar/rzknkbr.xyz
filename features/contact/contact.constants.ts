@@ -2,7 +2,6 @@ import type { Sprite } from '@/lib/pixel-art';
 
 export const BOSS_HP = 100;
 
-/** The final boss: a horned pixel monster in the site's violet and pink. */
 export const BOSS_SPRITE: Sprite = [
   '................',
   '..kk........kk..',

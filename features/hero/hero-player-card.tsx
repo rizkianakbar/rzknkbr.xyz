@@ -16,7 +16,6 @@ type HeroPlayerCardProps = {
 const FACE = 'absolute inset-0 rounded-[28px] p-0.75 backface-hidden';
 const FLIP_HINT = 'text-center font-pixel text-[8px] uppercase tracking-widest text-muted-foreground';
 
-/** Holographic trading card: stats on the front, special moves on the back. */
 export function HeroPlayerCard(props: HeroPlayerCardProps) {
   const { show } = props;
   const [flipped, setFlipped] = useState(false);

@@ -21,7 +21,6 @@ const STATUS = {
 
 const LINK = 'lift inline-flex items-center gap-1.5 rounded-xl text-xs font-semibold px-3 py-2 pointer-coarse:py-3';
 
-/** A quest posting pinned to the board: slightly crooked until you look at it. */
 export function LootQuestPoster(props: LootQuestPosterProps) {
   const { quest, index } = props;
   const { award } = useGameActions();
@@ -34,7 +33,6 @@ export function LootQuestPoster(props: LootQuestPosterProps) {
     // slipping out from under the cursor and flickering at its edge.
     <div className="group/poster h-full" style={{ '--poster-tilt': `${tilt}deg` } as React.CSSProperties}>
       <article className="relative h-full rounded-2xl border-2 border-border bg-card p-4 pt-6 shadow-xl shadow-black/30 transition-[rotate,translate,border-color] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/poster:border-game-cyan/50 motion-safe:rotate-(--poster-tilt) motion-safe:group-hover/poster:rotate-0 motion-safe:group-hover/poster:-translate-y-1.5">
-        {/* Pin */}
         <span
           aria-hidden
           className="absolute -top-2.5 left-1/2 -translate-x-1/2 size-5 rounded-full bg-game-pink shadow-md">

@@ -14,9 +14,7 @@ import { cn } from '@/lib/utils';
 type Project = (typeof resumeData.projects)[number];
 type Point = { x: number; y: number };
 
-/** The chest shakes for this long, then the lid pops and the light beam fires… */
 const SHAKE_MS = 450;
-/** …and the card takes over at this point. */
 const REVEAL_MS = 900;
 const SHAKE_S = SHAKE_MS / 1000;
 
@@ -30,7 +28,6 @@ const CHESTS = {
 type LootChestProps = {
   project: Project;
   index: number;
-  /** Set once the chest has been asked to open (by a click or "Open all"). */
   requested: boolean;
   onOpen: (index: number, at?: Point) => void;
 };
@@ -49,7 +46,6 @@ export const LootChest = memo(function LootChest(props: LootChestProps) {
   const tone = TONE[project.tone];
   const chest = CHESTS[project.tone];
 
-  // Opening is a timed sequence: creak and shake, then the pop, then the card.
   useEffect(() => {
     if (!requested) return;
     play('flip');
@@ -99,7 +95,6 @@ export const LootChest = memo(function LootChest(props: LootChestProps) {
               tone.border,
               requested ? 'cursor-default' : 'cursor-pointer',
             )}>
-            {/* Pedestal glow (CSS loop, compositor-only) */}
             <span
               aria-hidden
               className={cn(
@@ -108,7 +103,6 @@ export const LootChest = memo(function LootChest(props: LootChestProps) {
               )}
             />
 
-            {/* Light beam shooting out of the open chest */}
             <motion.span
               aria-hidden
               className={cn(

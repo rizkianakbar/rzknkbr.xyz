@@ -4,7 +4,6 @@ import { useEffect, useEffectEvent } from 'react';
 import { useGameState } from '@/features/game/game-provider';
 import { play, type SoundName } from '@/features/sound/sound.lib';
 
-/** Number keys activate the matching hotbar slot, like an inventory bar in a game. */
 export function NavbarHotkeys() {
   const { started } = useGameState();
 

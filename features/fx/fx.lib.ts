@@ -1,5 +1,3 @@
-/** Fire-and-forget visual effects, drawn by the single <FxCanvas /> mounted in the layout. */
-
 export type BurstOptions = {
   count?: number;
   spread?: number;

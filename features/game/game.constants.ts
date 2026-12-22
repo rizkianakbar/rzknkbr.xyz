@@ -168,7 +168,6 @@ export const SECTIONS = [
   'contact',
 ] as const;
 
-/** Small, one-time XP for looking around. */
 export const XP_REWARD = { section: 10, quest: 15, trophy: 5, testimonial: 10 } as const;
 
 /** Thresholds behind the counting achievements; keep in sync with their descriptions. */

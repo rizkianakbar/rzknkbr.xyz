@@ -23,7 +23,6 @@ export function Hud() {
   const [boardSeen, setBoardSeen] = useState(true);
   const info = levelFor(xp);
 
-  // Storage flags are read after hydration; the coach mark waits for its own timer.
   useEffect(() => {
     setBoardSeen(readStorage('local', STORAGE_KEYS.boardSeen) === '1');
     if (!started || readStorage('local', STORAGE_KEYS.coachSeen) === '1') return;
@@ -148,7 +147,6 @@ type CoachMarkProps = {
   onDismiss: () => void;
 };
 
-/** One-time "how to play" hint pointing at the XP bar. */
 function CoachMark(props: CoachMarkProps) {
   const { onOpenBoard, onDismiss } = props;
   const reduce = useReducedMotion();

@@ -54,14 +54,12 @@ const TONE: Record<Tone, { light: string; text: string; slot: string; hover: str
   },
 };
 
-/** Content arrangement per tile size: wide tiles go side by side once there's room. */
 const LAYOUT = {
   hero: 'items-center gap-5',
   wide: 'flex-col sm:flex-row sm:items-center gap-3 sm:gap-5',
   small: 'flex-col gap-3',
 } as const;
 
-/** Grid placement per tile size: 2 columns on phones, a 6-column bento from `lg`. */
 const SPAN = {
   hero: 'col-span-2 lg:col-span-3 lg:row-span-2',
   wide: 'col-span-1 lg:col-span-3',
@@ -164,7 +162,6 @@ type ItemSlotProps = {
   children: React.ReactNode;
 };
 
-/** An inventory slot: the sprite floats gently inside a bordered, pixel-cornered frame. */
 function ItemSlot(props: ItemSlotProps) {
   const { className, size, index, children } = props;
 
@@ -175,12 +172,10 @@ function ItemSlot(props: ItemSlotProps) {
         className,
         size === 'lg' ? 'size-24 sm:size-28 p-3' : 'size-16 sm:size-20 p-2.5',
       )}>
-      {/* Pixel corner ticks in the tile's colour, like a game inventory frame. */}
       <span aria-hidden className="absolute top-1 left-1 size-1 bg-current opacity-30" />
       <span aria-hidden className="absolute top-1 right-1 size-1 bg-current opacity-30" />
       <span aria-hidden className="absolute bottom-1 left-1 size-1 bg-current opacity-30" />
       <span aria-hidden className="absolute bottom-1 right-1 size-1 bg-current opacity-30" />
-      {/* Idle bob as a CSS loop: runs on the compositor, costs React nothing. */}
       <div className="bob size-full" style={{ animationDelay: `${index * 0.3}s` }}>
         {children}
       </div>
@@ -188,7 +183,6 @@ function ItemSlot(props: ItemSlotProps) {
   );
 }
 
-/** Decorative stepped bars growing to the 800K peak. Illustrative shape, not real analytics. */
 function TrafficChart() {
   const reduce = useReducedMotion();
 
